@@ -209,12 +209,18 @@ AVL::Node* AVL::insert_node(AVL::Node* node, int datum) {
         return new Node{ datum, 1, nullptr, nullptr }; // it has height 1
     }
     if (datum < node->datum) {
-        node->left = insert_node(node->left, datum);
+        node->left = insert_node(node->left, datum); //inserted the node on the left
         node->fix_height(); // remember to fix the height of a node after modifying its children
 
         // YOUR CODE HERE
         // YOUR CODE HERE
         // YOUR CODE HERE
+        if(node->balance() > 1){ //re balance everything left - right
+            if(node->left->balance() < 0){ //has a unbalance on the right side when looking at left node
+                node->left = rotate_left(node->left); //rotate it out
+            }
+            node = rotate_right(node);
+        }
     }
     else {
         node->right = insert_node(node->right, datum);
@@ -223,6 +229,12 @@ AVL::Node* AVL::insert_node(AVL::Node* node, int datum) {
         // YOUR CODE HERE
         // YOUR CODE HERE
         // YOUR CODE HERE
+        if(node->balance() < -1){ //re balance everything left - right
+            if(node->left->balance() > 0){ //has a unbalance on the right side when looking at left node
+                node->left = rotate_right(node->left); //rotate it out
+            }
+            node = rotate_left(node);
+        }
     }
     return node;
 }
@@ -235,6 +247,12 @@ AVL::Node* AVL::rotate_left(AVL::Node* node) {
     // YOUR CODE HERE
     // YOUR CODE HERE
     // YOUR CODE HERE
+    if(node->left != nullptr){
+         
+    }
+    else if(node->right != nullptr){
+
+    }
 
     // TODO: required for code to compile out of the box, please change return statement
     // Please change return statement. 
