@@ -206,6 +206,7 @@ void AVL::insert(int datum) {
 AVL::Node* AVL::insert_node(AVL::Node* node, int datum) {
     if (node == nullptr) {
         // at a leaf position in the tree, so create a new node
+        ++size;
         return new Node{ datum, 1, nullptr, nullptr }; // it has height 1
     }
     if (datum < node->datum) {
@@ -230,8 +231,8 @@ AVL::Node* AVL::insert_node(AVL::Node* node, int datum) {
         // YOUR CODE HERE
         // YOUR CODE HERE
         if(node->balance() < -1){ //re balance everything left - right
-            if(node->left->balance() > 0){ //has a unbalance on the right side when looking at left node
-                node->left = rotate_right(node->left); //rotate it out
+            if(node->right->balance() > 0){ //has a unbalance on the right side when looking at left node
+                node->right = rotate_right(node->right); //rotate it out
             }
             node = rotate_left(node);
         }
@@ -247,17 +248,20 @@ AVL::Node* AVL::rotate_left(AVL::Node* node) {
     // YOUR CODE HERE
     // YOUR CODE HERE
     // YOUR CODE HERE
-    if(node->left != nullptr){
-         
-    }
-    else if(node->right != nullptr){
+    Node* newRoot = node->right;
 
-    }
+    node->right = newRoot->left;
+
+    newRoot->left = node;
+
+    node->fix_height();
+    newRoot->fix_height();
+
+    return newRoot;
 
     // TODO: required for code to compile out of the box, please change return statement
     // Please change return statement. 
     // Your final return statement will not look like this.
-    return (size > 0 ? node : nullptr);
 }
 
 // rotate_right performs a right rotation; it returns the new 'root' of the rotated subtree
@@ -268,11 +272,20 @@ AVL::Node* AVL::rotate_right(AVL::Node* node) {
     // YOUR CODE HERE
     // YOUR CODE HERE
     // YOUR CODE HERE
+    Node* newRoot = node->left;
+
+    newRoot->left = newRoot->right;
+
+    newRoot->right = node;
+
+    newRoot->fix_height();
+    node->fix_height();
+
+    return newRoot;
 
     // TODO: required for code to compile out of the box.
     // Please change return statement. 
     // Your final return statement will not look like this.
-    return (size > 0 ? node : nullptr);
 }
 
 AVL::~AVL() {
