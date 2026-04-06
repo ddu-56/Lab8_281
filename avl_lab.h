@@ -274,12 +274,12 @@ AVL::Node* AVL::rotate_right(AVL::Node* node) {
     // YOUR CODE HERE
     Node* newRoot = node->left;
 
-    newRoot->left = newRoot->right;
+    node->left = newRoot->right;
 
     newRoot->right = node;
 
-    newRoot->fix_height();
     node->fix_height();
+    newRoot->fix_height();
 
     return newRoot;
 
